@@ -5335,7 +5335,7 @@ namespace Kaitai
                         return _value;
                     f_value = true;
                     if ( ((Index != 0) && (Index < Owner.Strings.Count)) ) {
-                        _value = (string) (Owner.Strings[Index - 1]);
+                        _value = (string) (System.Text.Encoding.GetEncoding("UTF-8").GetString(Owner.Strings[Index - 1]));
                     }
                     return _value;
                 }
@@ -5656,15 +5656,15 @@ namespace Kaitai
                     }
                 }
                 if (LenFormattedArea >= 4) {
-                    _strings = new List<string>();
+                    _strings = new List<byte[]>();
                     {
                         var i = 0;
-                        string M_;
+                        byte[] M_;
                         do {
-                            M_ = System.Text.Encoding.GetEncoding("UTF-8").GetString(m_io.ReadBytesTerm(0, false, true, true));
+                            M_ = m_io.ReadBytesTerm(0, false, true, true);
                             _strings.Add(M_);
                             i++;
-                        } while (!(M_ == ""));
+                        } while (!(M_.Length == 0));
                     }
                 }
                 if ( ((LenFormattedArea >= 4) && (Strings.Count == 1)) ) {
@@ -5679,7 +5679,7 @@ namespace Kaitai
             private byte _lenFormattedArea;
             private ushort _handle;
             private object _formattedArea;
-            private List<string> _strings;
+            private List<byte[]> _strings;
             private byte[] _terminator;
             private Smbios m_root;
             private Smbios m_parent;
@@ -5703,8 +5703,12 @@ namespace Kaitai
             /// Strings of the structure, followed by an empty one that ends the
             /// list. A string field of the formatted area holds the number of
             /// its string, starting at 1, or 0 if it has none.
+            /// 
+            /// Kept as bytes, so that one string that is not valid UTF-8 (seen in
+            /// OEM structures) does not stop the whole table from parsing;
+            /// `string_ref.value` decodes a string when it is read.
             /// </summary>
-            public List<string> Strings { get { return _strings; } }
+            public List<byte[]> Strings { get { return _strings; } }
 
             /// <summary>
             /// A structure without strings still ends in two zero bytes; this is

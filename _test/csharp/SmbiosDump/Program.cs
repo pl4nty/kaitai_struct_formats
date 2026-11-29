@@ -80,7 +80,7 @@ static class Program
                 if (s.FormattedArea is byte[] raw) Console.WriteLine($"  raw: {Convert.ToHexString(raw)}");
                 else if (s.FormattedArea != null) Print(null, s.FormattedArea, 1);
                 if (s.Strings.Count > 1)
-                    for (int i = 0; i < s.Strings.Count - 1; i++) Console.WriteLine($"  string {i + 1}: \"{s.Strings[i]}\"");
+                    for (int i = 0; i < s.Strings.Count - 1; i++) Console.WriteLine($"  string {i + 1}: {Text(s.Strings[i])}");
             }
             return 0;
         }
@@ -113,6 +113,15 @@ static class Program
         if (props.Count == 0 || props.Any(p => p.PropertyType != typeof(bool) && !p.Name.StartsWith("Reserved"))) return null;
         var set = props.Where(p => p.PropertyType == typeof(bool) && !p.Name.StartsWith("Reserved") && (bool)p.GetValue(k)).Select(p => p.Name);
         return "{" + string.Join(", ", set) + "}";
+    }
+
+    static readonly System.Text.Encoding StrictUtf8 = new System.Text.UTF8Encoding(false, true);
+
+    // A string as text, or as hex if it is not valid UTF-8.
+    static string Text(byte[] b)
+    {
+        try { return "\"" + StrictUtf8.GetString(b) + "\""; }
+        catch (System.Text.DecoderFallbackException) { return "<not UTF-8> " + Convert.ToHexString(b); }
     }
 
     static void Show(string name, object v, int depth)
