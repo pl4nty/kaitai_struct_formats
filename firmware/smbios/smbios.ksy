@@ -110,14 +110,18 @@ types:
             'structure_type::string_property': string_property
         if: len_formatted_area >= 4
       - id: strings
-        type: strz
+        terminator: 0
         repeat: until
-        repeat-until: _ == ""
+        repeat-until: _.size == 0
         if: len_formatted_area >= 4
         doc: |
           Strings of the structure, followed by an empty one that ends the
           list. A string field of the formatted area holds the number of
           its string, starting at 1, or 0 if it has none.
+
+          Kept as bytes, so that one string that is not valid UTF-8 (seen in
+          OEM structures) does not stop the whole table from parsing;
+          `string_ref.value` decodes a string when it is read.
       - id: terminator
         contents: [0]
         if: len_formatted_area >= 4 and strings.size == 1
@@ -135,7 +139,7 @@ types:
         type: u1
     instances:
       value:
-        value: owner.strings[index - 1]
+        value: owner.strings[index - 1].to_s("UTF-8")
         if: index != 0 and index < owner.strings.size
   pci_address:
     doc: |
