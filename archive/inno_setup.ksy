@@ -28,7 +28,7 @@ doc: |
   since), followed by the stored data in blocks of up to 4 KiB, each
   preceded by its CRC-32. The compressed data is the concatenation of the
   block payloads; it is joined and checked with kaitai_compress's
-  `crc32_chunks` process and then decompressed with `zlib` or
+  `inno.crc32_chunks` process and then decompressed with `zlib` or
   `lzma_props`. The decompressed setup header and entries, whose layout
   changes with almost every release, are not parsed here.
 doc-ref:
@@ -250,7 +250,7 @@ types:
       - id: data
         size: header.len_blocks
         type: stream_data(header.compression)
-        process: kaitai.compress.crc32_chunks(4096)
+        process: kaitai.compress.inno.crc32_chunks(4096)
         doc: The stream with the block CRCs checked and removed.
   stream_header:
     seq:

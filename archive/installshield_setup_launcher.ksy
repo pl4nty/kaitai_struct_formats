@@ -118,7 +118,7 @@ types:
       - id: decoded
         size: len_data
         type: decoded
-        process: kaitai.compress.installshield(name, is_chunked)
+        process: kaitai.compress.installshield.deobfuscate(name, is_chunked)
         if: is_encoded
     instances:
       name:

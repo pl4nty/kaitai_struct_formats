@@ -24,9 +24,9 @@ doc: |
   bzip2, or LZMA) is not recorded anywhere, so it is detected from the
   first bytes in the same way as the NSIS decompilers do. The header is
   decompressed with the kaitai_compress processes for NSIS's formats:
-  `deflate_nsis` (NSIS 2 omits the one's complement length of stored
-  blocks), `bz2_nsis` (bzip2 blocks without the stream framing) and
-  `lzma_props` (LZMA properties then data, no length, with an optional BCJ
+  `nsis.deflate` (NSIS 2 omits the one's complement length of stored
+  blocks), `nsis.bzip2` (bzip2 blocks without the stream framing) and
+  `nsis.lzma` (LZMA properties then data, no length, with an optional BCJ
   filter flag). In non-solid data only the header block is parsed; the
   files follow it as more blocks.
 
@@ -137,19 +137,19 @@ types:
         pos: 0
         size-eos: true
         type: solid_stream
-        process: kaitai.compress.lzma_props(start.has_filter_flag)
+        process: kaitai.compress.nsis.lzma(start.has_filter_flag)
         if: is_solid and solid_compression == compression::lzma
       solid_bzip2:
         pos: 0
         size-eos: true
         type: solid_stream
-        process: kaitai.compress.bz2_nsis
+        process: kaitai.compress.nsis.bzip2
         if: is_solid and solid_compression == compression::bzip2
       solid_deflate:
         pos: 0
         size-eos: true
         type: solid_stream
-        process: kaitai.compress.deflate_nsis
+        process: kaitai.compress.nsis.deflate
         if: is_solid and solid_compression == compression::deflate
       solid:
         value: |
@@ -213,17 +213,17 @@ types:
       - id: lzma
         size: len_data
         type: header_data
-        process: kaitai.compress.lzma_props(start.has_filter_flag)
+        process: kaitai.compress.nsis.lzma(start.has_filter_flag)
         if: is_compressed and compression == compression::lzma
       - id: bzip2
         size: len_data
         type: header_data
-        process: kaitai.compress.bz2_nsis
+        process: kaitai.compress.nsis.bzip2
         if: is_compressed and compression == compression::bzip2
       - id: deflate
         size: len_data
         type: header_data
-        process: kaitai.compress.deflate_nsis
+        process: kaitai.compress.nsis.deflate
         if: is_compressed and compression == compression::deflate
     instances:
       is_compressed:

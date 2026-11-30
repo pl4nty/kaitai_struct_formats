@@ -5,7 +5,7 @@
 # non-solid deflate sample, from the header inflated with Python's zlib (wbits
 # -15) and decoded following NSIS fileform.h v311 and Komac's nsis module.
 # Solid samples: sizes and counts from the stream decompressed with the
-# kaitai_compress Python processes (lzma_props and bz2_nsis, checked by the
+# kaitai_compress Python processes (nsis.lzma and nsis.bzip2, checked by the
 # decompressed length matching the header and files exactly), read with a
 # separate struct.unpack script, not with this spec.
 samples:
