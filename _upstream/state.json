@@ -1,0 +1,2266 @@
+{
+ "_doc": "Upstream kaitai-io/kaitai_struct_formats items this fork has handled. Maintained by the weekly upstream sync task. Upstream items are referred to by number only.",
+ "baseline": "2026-11-24 triage (project file ksylint-formats/upstream-triage.json); PR heads recorded 2026-12-01",
+ "prs": {
+  "14": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a02ec169ba257913672ed77261e66bb1e8b8f2a3"
+  },
+  "26": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: generic stdlib blocks (uuid, c_str_ptr); uuid fails to compile; low value",
+   "head": "7ccec35afe1db702d4acb83a14344f739630e925"
+  },
+  "28": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: specpr already in master",
+   "head": "2bec067ef35bfc2593920cdcfcd9b03ee2f8d417"
+  },
+  "52": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: stale branch touching ~96 files; NT-MDT now in master; superseded by 319",
+   "head": "9dcf2c63c9cd85f3b12a9415f86126f05d6900a8"
+  },
+  "53": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: stale branch touching ~96 files; nt_mdt_pal already in master",
+   "head": "90cee3fea1bbb431f7c53fd9ee3a00f6d8972924"
+  },
+  "56": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: vdi already in master",
+   "head": "04ac571b396028203b4de85949ea68d227f57582"
+  },
+  "61": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: hccap already in master",
+   "head": "3cf76c715c5e86e4832bd67ee60e9bd65af83b0b"
+  },
+  "62": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: hccap/hccapx already in master; extra wpa2_nonce/mac_address trivial",
+   "head": "0f356c7a80a78e290c495d78b1d9e4dd342b2c8a"
+  },
+  "69": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 315",
+   "head": "af07bd7b59038ebcef86f0110503e813d3a8b5de"
+  },
+  "70": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 316",
+   "head": "11717122966b37bc99bbe495612624db5513c589"
+  },
+  "71": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 443",
+   "head": "016b64b02b50cf73d55e5de5daed7582a37672e9"
+  },
+  "72": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 317 (usbmon) and 318 (usbpcap)",
+   "head": "96447e70941437d4716152d5762df9519d713730"
+  },
+  "75": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "50b2cbd6903ed9c109c46c84e69c6895d0991255"
+  },
+  "83": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 442",
+   "head": "e3873b322c0899fa09f5fcc8dca993a4dff7cd62"
+  },
+  "88": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 320",
+   "head": "4838d8f679e01bae671b00c628baa582060d3f59"
+  },
+  "89": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 340",
+   "head": "81ab893607297c9698ec8a3437d273ed7ddf670e"
+  },
+  "94": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 319",
+   "head": "5a86e5821554f6e07c49702f22379b9eae6f10fd"
+  },
+  "97": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 441",
+   "head": "0cb1f3c01c4a03fb62771c5b94f9f5f67a669e25"
+  },
+  "101": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3775807a138d961c21f4a0e1d69305667eae9223"
+  },
+  "105": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: ttf post table fix already applied in master (repeat-until ... or _io.eof)",
+   "head": "b976c83d9f19095bc56a72190de102644732abc3"
+  },
+  "107": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 439",
+   "head": "7417d7c2208b35e986b07841ed2d69bc04768252"
+  },
+  "108": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 318",
+   "head": "6281909636c0133bffac6592b75a2676741c412c"
+  },
+  "109": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 317",
+   "head": "ef840d52247033a4606ccc6140d8219fbfe1c96f"
+  },
+  "111": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "01b8f03fb513ead1e0928c0c2fda38d831f57b3b"
+  },
+  "115": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9c0069fca99698e30d0496de688d0ff969b8638c"
+  },
+  "116": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 696 (same author, updated)",
+   "head": "52bd8abfa2ebb4fac205fa4a572f943305fc94c9"
+  },
+  "118": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7f17e4a7f6bef8fe6e2cc8988dfbb655f2b32c49"
+  },
+  "120": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "2657241997de42f1253484d6607859c975236dcd"
+  },
+  "122": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 438",
+   "head": "1c8e5aa6a081eb6b63b637d45f4ccf4af4083859"
+  },
+  "123": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8899dcc4c9f8260238c9e2a951a9829305f5e9a2"
+  },
+  "126": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6bb4a3d31fbaaed26c16a2e3b3f15acf3920cdd7"
+  },
+  "129": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "fa015e6b3804703e382057b03897d676c6042496"
+  },
+  "130": {
+   "status": "skipped",
+   "fork_pr": 2,
+   "reason": "collides with quicktime_mov extension (upstream PR 684)",
+   "head": "f540d042605f1e68019a68d0c0379b34d3eefa76"
+  },
+  "148": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: GitHub issue templates (infra)",
+   "head": "e9f8d83cbde4770df4969c6af1cccbec0523dc20"
+  },
+  "157": {
+   "status": "ported",
+   "fork_pr": 12,
+   "head": "11cfe681fdf2cd712c86667524556facd84b46bc"
+  },
+  "159": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 436",
+   "head": "d3207e49c8d939a4a0a3905d715fe2dc6ee47fff"
+  },
+  "160": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "391025ff21673a56f89ccb508c4c84e2244d416c"
+  },
+  "161": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: duplicate of 335 (same RData draft)",
+   "head": "02d7b896ae895061a21f40f32b601f086f211b16"
+  },
+  "162": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f595c0120989f47c1af4fb49af17166d03d6ed14"
+  },
+  "163": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "1d33ee93dc119ccc360912cb805ea71852c5c29f"
+  },
+  "164": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "def125684c06117f96d8c065ec14d19c4571044f"
+  },
+  "177": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: CSV text format, poor fit for KS",
+   "head": "f3c1c5ce7106bff4b387bec13236f9a08624ce0d"
+  },
+  "181": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7f91278c0397f7fbf184ebdb7d36c58716f37dbc"
+  },
+  "182": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 265",
+   "head": "0b00b362a1979da5f523b0075934cd8ccea7246c"
+  },
+  "183": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6eaa26a18f56e2017439e222eba52aff03cc173b"
+  },
+  "184": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f58f5e3b8185dfe8a55f0ad321831c4ff702f764"
+  },
+  "185": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 263",
+   "head": "4af9816bc00a9bdb00521933e5da3e5b28bffc3c"
+  },
+  "188": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "dc29177b1d2e4a103db009d4471526eff708ccb4"
+  },
+  "210": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: ieee754 float library split out of 183; same files later carried by 319/635 which compile",
+   "head": "8fa61c4a06920d063781a1e24a74feb83620bd1d"
+  },
+  "211": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 440",
+   "head": "e98d49e9b474e934a17f6903b38f7ebcea9ab304"
+  },
+  "213": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6b4bd81b9058c4ca01f93444702c671b244050ca"
+  },
+  "215": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4a59b3dd0367f87007fefff1ab41bd81076b3ae4"
+  },
+  "216": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8cbf4f9c9ff7330c9bd4070bebf06865a64d6d9a"
+  },
+  "228": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: replace specs by submodules (infra), obsolete",
+   "head": "bb76c2ddf93319f0a60a2057ebc8cbdea6556aae"
+  },
+  "243": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "261040364a2a4e2c94047f3c4156bf7f9c09253c"
+  },
+  "248": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 264",
+   "head": "80638f624cc8c2b7a6df8be8b783ad943e4f150f"
+  },
+  "254": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "0499abf5692da2f4034171fd812750fbcc77bac4"
+  },
+  "256": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3d177f0fb15c8e244acecda91a84a66f5ab2a2fc"
+  },
+  "257": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: CI workflow change (infra)",
+   "head": "3d42ed77f1201c5234ffed4ab92b6b10ec121cf1"
+  },
+  "258": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8cb8ac7a47d3a8fe42630941a51dfc64b460f99d"
+  },
+  "259": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 272",
+   "head": "241a979c98ef7a685661f4bca38fad86b314551d"
+  },
+  "263": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ba2c332f0ad98ec0101c5f5d0f285582d49f5d62"
+  },
+  "264": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "0f04e014fa796a73da2446809777e77cc8bce6e8"
+  },
+  "265": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "667fb086e14ab26bc211594d7ab17859541dd124"
+  },
+  "266": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "06704a73cc1723630c5021adab805ed331e1d906"
+  },
+  "267": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: DNS SRV/AAAA now in master; mdns_packet is a copy reusing id dns_packet",
+   "head": "20ebba3fbafdf4db275511297810665f26d5e6b9"
+  },
+  "272": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9af74e2b7557a56ef9eeebef7ef9cda0f7a22589"
+  },
+  "275": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "992013ba126e03a32a9d0b376b0d1666a360f9a5"
+  },
+  "276": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: alternative variant of 275 (closed)",
+   "head": "df26de8be83bc2a58d0b6cdb14671f9505092a07"
+  },
+  "287": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "dcabd1ff161632144775ab165ad98049670d51b7"
+  },
+  "293": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "b30160e7d5934b0b419572a5cc725da1512718d3"
+  },
+  "296": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f7599464fe5a61361909bead19d292820daa74e4"
+  },
+  "297": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: DNS AAAA already in master",
+   "head": "eb91c489704ac67ace484771eaf37ec5dc60abf9"
+  },
+  "302": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f4b3e00499ba2bbf1549a6f0ab1042208e60b4c5"
+  },
+  "305": {
+   "status": "ported",
+   "fork_pr": 12,
+   "head": "b65b4f90a7eed616d8052f1aaf1ef8f5bc4e8bc0"
+  },
+  "308": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 596 (full squashfs)",
+   "head": "44b535e2c4f28c978941ad4c039b639dbbad66f8"
+  },
+  "309": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "5eeb0cedae2a6743b6837fc0ed3928f85ca7ef31"
+  },
+  "310": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "415fe66f1fc1a3ea89f7133e8af4c2e33126eb67"
+  },
+  "312": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "34c8ca1d015175a231974fc8c39a42f55ef24230"
+  },
+  "313": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9ce3bb857ac117060e513f0b9fcf99c17c58f6de"
+  },
+  "314": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "39992b74e01138242c7f0835f20e5a9db89f9352"
+  },
+  "315": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c305477508478f6dd8de46f2c5dfd9721063898a"
+  },
+  "316": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a2006a9bfcc75246b2524c2f9e55a2dd0f0c7003"
+  },
+  "317": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9bd2b230ae770adcda3bd106ad00795c399dc741"
+  },
+  "318": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "500d7b4a8faaadb1d251fc8b7c8b152492d1ed12"
+  },
+  "319": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "1e04e11cb235f6a849a9bde398020ac23f2764f0"
+  },
+  "320": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "02e204687e61f97e10efe38bf415d45eed108ed4"
+  },
+  "322": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e0006b84a39e48d4f1b04dbc23c45f8670240cf5"
+  },
+  "335": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "beb986a0e7962398fc61b4911232d320a54278d4"
+  },
+  "339": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c9c13b6cc7017d05a516aad25393df3a1de4fc58"
+  },
+  "340": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6223d6c7d4bc95b2c32f8c7c068fb317dc0d0375"
+  },
+  "341": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "371d262c3a76c62689a93324405feb761c4935ae"
+  },
+  "342": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "6721c27a269744b4120c42ac7b4187d709d91f23"
+  },
+  "343": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "092e331d023e83162853d5cbbf88ea36651da1ae"
+  },
+  "344": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "78adb3eb1723b5f3cd16fdb87aa77ab57c51bfdd"
+  },
+  "355": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 400",
+   "head": "4904866490f6e72c28c16864c484ae1d143e3cb7"
+  },
+  "356": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 400",
+   "head": "d098a15570421aa29b2770929235bb37ecf7f843"
+  },
+  "376": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "5ed618d232b735167fc30e3e14def9ad928c0ea8"
+  },
+  "381": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "1beebcc92e6ac09551bbc18fe9835b7e9a691008"
+  },
+  "388": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "80d973edd6adcd8e86e1370a68c623ec6661a11a"
+  },
+  "389": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "38b30b11b626e2c522507bd1722d71c66084f991"
+  },
+  "390": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "da6104fbd046e0144ae2e35874ec6c6b2b5a96ec"
+  },
+  "391": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "243ac661b376ae5978bb113a169f488cbb557b85"
+  },
+  "392": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3140522fa08a15838a329a5e7c45f6e8448d78a6"
+  },
+  "399": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 400",
+   "head": "2ececa3acb5d8229d6ae4db730d7a34e6c6f810d"
+  },
+  "400": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "267bcfb62ddd2507b3a753be000d1472e5ea8bef"
+  },
+  "401": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6fd799fc077d70db874fa81d77b9a6bc7fccd697"
+  },
+  "402": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "0f950e8ff9590fa897c81b06697ebf703f4dac44"
+  },
+  "408": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "78e152cc72a6034d8521115f53960c41e5964987"
+  },
+  "410": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a76559ce6e0a648de23e9a1adf1c3746ddb867b1"
+  },
+  "416": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "120abe7a5130d3d3e02892d6c372d31fb40830b8"
+  },
+  "417": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: split into 418 (signature) and competing 302 (PIT)",
+   "head": "0b00b54cf902fd96e692fd0bdd3f0d0e3fff3dcd"
+  },
+  "418": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "93df15f2c7bb83d2aa4d388543e396171fa54df2"
+  },
+  "420": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 446/447; glb duplicates master 3d/gltf_binary",
+   "head": "9233d56e2c4aaca11478e57f50fadb1b41b8034a"
+  },
+  "421": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "1efe4b15c689ea88561c6191116d47a976736882"
+  },
+  "422": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "938c9bb6a3d16faaeb1b70f901939fcec0d1b273"
+  },
+  "423": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no diff vs master visible (vp8_ivf)",
+   "head": "e6a75bb9f57df5cd4f6696c788f9d016192b6be3"
+  },
+  "425": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: mass quote removal over 106 files; redo mechanically with linter",
+   "head": "310b611415d85aa9fd4da138a67a27066d0a25f5"
+  },
+  "426": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: mass syntax change (repeat: expr mapping) not supported by ksc 0.11",
+   "head": "e99c33257dfc5094e33cba339fd22f25571f9a65"
+  },
+  "433": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7d2c3d9a8ffb020fee6d4affc980cfd9812a2c47"
+  },
+  "435": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "46384c0d18bf250b00ca5ad15f06930e22651051"
+  },
+  "436": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6d99e701e4dd7b272964e57c5774daea349716e9"
+  },
+  "438": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "0c7d84d1c300006a96e0839d458cc83ffd13adbb"
+  },
+  "439": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "53e471ae1c7492be8c08360716652cc4ecc6f1e0"
+  },
+  "440": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a2fb4695310815fed8ad157e73faf9569ee31d2c"
+  },
+  "441": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "50f64eab166a002da86c8f3166dd1f661f620ece"
+  },
+  "442": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7c401fff835ccc98f58162fb55de72e7a750140c"
+  },
+  "443": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "958bb84777fb2b994dc723e36ffa09bbb817c994"
+  },
+  "446": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4d65f6a302a1d5e127d02f36e389baee67e29073"
+  },
+  "447": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "fccd9804ea861a936f23110207d21f23a38a5737"
+  },
+  "453": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "219039c122886d5c287cacac00d55ac8914f7f0c"
+  },
+  "470": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: Mac resource fork: master has macos/resource_fork",
+   "head": "d19cf988fff365fa1810f87f8909224fcbc48dc0"
+  },
+  "474": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "1d24d0a312d93d4d91454d0fc06ce0c080d8f14b"
+  },
+  "478": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "2add52fce1e0f82268a1fd1c76838fb6c77378e9"
+  },
+  "479": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "54700c971393b82e063e3c7419ff9c994bdef975"
+  },
+  "480": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8bf90f8584fdd715ef652158ea1150d7c1fee698"
+  },
+  "481": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: split into 484-489",
+   "head": "5f2dd7e352c3909a994ed8c16b2af5c242b95e58"
+  },
+  "482": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4476df253d5088393cf8d05cf7ed13e2b7c61d17"
+  },
+  "483": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "85bf45469a1f318be6a9e4d5c8799b15a51ce874"
+  },
+  "484": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c8ba654e2eab5901f822d09fc8f05bf034edd4c0"
+  },
+  "485": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a6310e3d1735f3e3036419959b0f1b4d6568435f"
+  },
+  "486": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "27d3b77616c9ffa2620e51441dafb249c3d46b7f"
+  },
+  "487": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "85623eabce1be3edaf40b7e8c62f50a5dc5a316f"
+  },
+  "488": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "fe64c0eb53babf8ba60afc30fa58fdb5f9692b59"
+  },
+  "489": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d87c9a852a4133b5c27f4ea154a6d3c07fd8ef65"
+  },
+  "492": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "0bfdb65a6eeba6ec564a21dfbd2a731f4546bc6d"
+  },
+  "493": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "da3a136ca620aae4a617e669bc2053cf49a5fa27"
+  },
+  "495": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6d13bc52ea7907c704a4566e9e610e7cc5498df9"
+  },
+  "500": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "61ba2c3b512b4f515f078376b5f6386950f74ac2"
+  },
+  "504": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7f385d28033b58b75f3fc32769bb27bfe0b46e9d"
+  },
+  "509": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: EDID DTD superseded by complete EDID 1.4 in 706",
+   "head": "e1edfef38739c85c8ea636a265dea8784f4e6490"
+  },
+  "521": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e86ad344831010496399198f8ddd501d1c83572b"
+  },
+  "522": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ed9b204e34fe13e5d278005edba8f30bc449df9c"
+  },
+  "531": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c4e81e68baf4b8ba95284654648b60b572e448e7"
+  },
+  "532": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f657e9f534ebcb635169224d9a02fded738815e8"
+  },
+  "533": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "dde8474b35aa7bccb0cfe9d128985e3c5bff03f3"
+  },
+  "535": {
+   "status": "skipped",
+   "fork_pr": 12,
+   "reason": "covered by gen2 Mii spec",
+   "head": "ae28526389f1604ac35b1f6e966dfb555780e522"
+  },
+  "536": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3cfe513155308f055ae86d011f84a4400c103286"
+  },
+  "537": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4b8e2468903e4dd761cedf711fd6e7ceb41238fd"
+  },
+  "540": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "07e35d54cf4d035fdfdc47281f0962db899eb874"
+  },
+  "541": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3d4bf0a914e98d179fb16195331620a0d8f0a0f2"
+  },
+  "543": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4fd2c1616d1d0a2a99d2474fe7a0186f5eeab195"
+  },
+  "544": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c7661651840792d4b437623792d8c503d6a4827d"
+  },
+  "545": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "b1c6ed8aa2aaea0b520165ea1a79dada7ee557ae"
+  },
+  "546": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c3ccdf22ee701c9765e52ef6dd19153a735642e8"
+  },
+  "547": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d5878eef5f3d28ff31f443e416cb85654044214b"
+  },
+  "549": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e3ae5f91855a466932e415e9193c3bbbfa6188e7"
+  },
+  "550": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "b7afe4c8b26739a4072321db2593a3cd148bd36b"
+  },
+  "553": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c15e6b1a26787123348a0d27aa38837c662eeecb"
+  },
+  "554": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "59a1e74ba28226a1727db86af280a3e08d74366d"
+  },
+  "555": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e51dcba373738ea559a557f4bbffa860ef37b250"
+  },
+  "556": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "328317788e3c377ab357e2643c18e267695a79a8"
+  },
+  "557": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9c64607108ffcb4e93a375e768b95100347d105b"
+  },
+  "558": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "30519392036a7ee35c84365e732ad5477e6dcba2"
+  },
+  "561": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e7dd7709446802ecce2b8dbf3f20124e40849b65"
+  },
+  "565": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "589e3651604f8d744432787f5c9f604f87f843a0"
+  },
+  "566": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "2d9ebbaf77a4d8937149da49974dca884ad934ec"
+  },
+  "569": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "1b07958a01e9e26879eaef5690d6e3eb71010eb5"
+  },
+  "570": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c15af4a4e2dad4180a70c4aec71702906114dda6"
+  },
+  "571": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7bed7ffc3629c6b44e2c0b8de33e64c80c3dd453"
+  },
+  "573": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d5c8054d5fb1e17a0c52595a31fe3b1df6ba36d6"
+  },
+  "575": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "be5b2b1cc3017100ad696724ffc7c76c4396b17c"
+  },
+  "576": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c968b292f787626810e49f16883c212186f345fa"
+  },
+  "577": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e4c835add0c265ac90711bfc6bbb7c27335ad678"
+  },
+  "578": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "cc50258acdc12e6c8eb872a5ea7d82fa4873bdda"
+  },
+  "580": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "b302aff98b7573e296a47b13e12b589e53da0386"
+  },
+  "581": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d39fc09784b8564d05e953f4d8be58d53b3a432a"
+  },
+  "584": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f6e931844f4df324d679b1edee88eb28540e08c5"
+  },
+  "585": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "203ac622446d474b8a03cafe69796a1f915a2a6e"
+  },
+  "587": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a7807b6784886d6198da8491bb91380a33d9919d"
+  },
+  "588": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "1b45fc2f5ee93ef7d8e0a905fbf22e5d7d21b71d"
+  },
+  "589": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9f81c59bacb5eb7a4a9daca1ec83870e81551f15"
+  },
+  "594": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f5a1891b022337c3a332915e3752faf7d99636ba"
+  },
+  "596": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "0d109dd7e4dad08c38d4309494f273a6a22ac099"
+  },
+  "597": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "485465ba1dc84ca931e59212fc69cf9db0d3af07"
+  },
+  "598": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f10f97206db6711c0e8fd5d306de17c65379813c"
+  },
+  "602": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e78fd2db771ef3f160f5a9492d61fe79e7a3f244"
+  },
+  "610": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ca327ccb51dbabe205a7ac6ec4a3752a0c196419"
+  },
+  "618": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: ethernet FCS checksum; frames in pcap usually lack FCS; closed",
+   "head": "3d692139859108a486898a06e46de2b6864f10fd"
+  },
+  "623": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "60e3f83619736e8f5fb08028245e00919af47542"
+  },
+  "624": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "64b22f9d6b87a5d29e49500a14b65864bc0b612c"
+  },
+  "625": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c0fbc94ba5b75e9cba07fe30b5545c511ee79327"
+  },
+  "628": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "deda671e753ec802fc5617e6f9acae14d69e7d14"
+  },
+  "629": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f021013c722e1e2990dbf40efbdc5ba4f114b20b"
+  },
+  "630": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a53225e4b1f4f9460edd1ae20237cb357ad40f0d"
+  },
+  "635": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a8f4e768566e6fcfc025a58ae51ece683fa0a1e7"
+  },
+  "636": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "71e6ccb537e31dd429d0396983c19a22d2430be5"
+  },
+  "638": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "dc5beb0f062d412eb8c52722060342901826781d"
+  },
+  "640": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 661",
+   "head": "7be80d450864dce0c173e975177e94e61df3adf9"
+  },
+  "644": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4880456ce99ac33fa189de8d417541e7f454b039"
+  },
+  "645": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ef0b4e908678132ba9fab10312a71039774d1873"
+  },
+  "647": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3cf27b50a4e79e8e2833dc66174b0adf11755ba8"
+  },
+  "648": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7e1cd7ee4679d27bbb891744d69185468d688324"
+  },
+  "649": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ebf0bb87b57d173f36232d45e3a38a052ab04701"
+  },
+  "650": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "25324eb664e62b8e299c60197869996da94d9ba4"
+  },
+  "651": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "75c0ef4a6d8365035a0ca3daefb5a9c0bbf3ea60"
+  },
+  "652": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "823b7906169151ea711171b0f5822492239eea18"
+  },
+  "653": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ae4e36cef9d6621a03451f766e4c6fff06bc4c05"
+  },
+  "656": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "17512b6401a2d3e415921cb3614008f763c30c1b"
+  },
+  "657": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "11f7431aa5176c0a4948dea1b5c3e9a18431e25d"
+  },
+  "660": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: sqlite3 string fix; superseded by 661",
+   "head": "984b135d62d884769e275db34f7e4c997e14a8f0"
+  },
+  "661": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "33ccec9574ea9b91871ba819fd051322d46998d0"
+  },
+  "663": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8a1bf27f7221d3bb630887be7239418f0f89818f"
+  },
+  "664": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "06f6cf21ab5de017b4c82f4930d84c0744d6218e"
+  },
+  "665": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8b895d54237c5571642f8a2b7facd1d6d0daf149"
+  },
+  "666": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "00e791223a7fbeeb5f78e4810cf579d04806f38e"
+  },
+  "667": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "baa9ba1b66bf13aaf22bcb7c017345d1b936b7b8"
+  },
+  "668": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "6e247b2bacb4d0221f2dde7664e6cf47c128e5bc"
+  },
+  "669": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "68b89ec1d6fe89fc97400051bf2833385e156388"
+  },
+  "671": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "da1121755a6d96f7d2cdf8efc3423b15864335d0"
+  },
+  "673": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "01abc9b7a980ef5ffbd0db9b9b005c636938d119"
+  },
+  "674": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3a89a109b8c3dd62b0ab7f283b230b36d77c06f2"
+  },
+  "675": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d32ca3a4b71f895138654e965f43b72b1c1c5eb6"
+  },
+  "677": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "1093a1791363d27483266ee7916f2f989b292cae"
+  },
+  "678": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "276d40865d15e99dae0af3814e0d562ce11ef2b1"
+  },
+  "681": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "57699b54199501915226a0acd8efe68c92d8f651"
+  },
+  "684": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "363e44b710b5cdc632a862bba96d1c3de1c7200e"
+  },
+  "687": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7767872408d1078029224acd1c883abf57e05276"
+  },
+  "689": {
+   "status": "ported",
+   "fork_pr": 12,
+   "reason": "no licence or collision (fork PR 2)",
+   "head": "e0656eb020e5a275799267dca0c2dad9719aafee"
+  },
+  "696": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ba65c7d17c637cbe3e0ce5b646214c874aeb357e"
+  },
+  "697": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "c9eb8c231a35c6425a3c126121160397a5de60d4"
+  },
+  "700": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: ubifs already in master",
+   "head": "095a760aaff3539dc470d4ad398f4a74a11cb096"
+  },
+  "702": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a3889349f55531d1bd23bba7ffe77c5003d4d936"
+  },
+  "703": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d8b7d3e7de2b3ea76d1c447908d0ad8ef321895d"
+  },
+  "706": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "fa6f54a1ce807cee268a2948a3ec8d4d05291952"
+  },
+  "707": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "45191b41026a139682b77aad909b4af81302f329"
+  },
+  "709": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "8983c33982123f4236bb50d87da41cc6963c73f7"
+  },
+  "710": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "0721b8475735b7d23634bbece5ad6f8f75aae9ab"
+  },
+  "716": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e6207b56f4227c8eae2cd1130cebc000edda14f8"
+  },
+  "718": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "dd66ec0316575063f36d658a27b636956a389af6"
+  },
+  "720": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "af0fcd0b6b3f7bdc41fbe8c182d34d6caab8a17f"
+  },
+  "723": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "5dc1e7e100b1ae25cc09988a1b80c1817c412db7"
+  },
+  "727": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "3009991cb65fa26f2c9393b7f8512de2ddf77ff1"
+  },
+  "729": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7364ad5bf0883e867fa187d2545fa33fffb629b0"
+  },
+  "730": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "e1c7bf6d3cb71992d7aa977cf21fcceed1c7eebf"
+  },
+  "732": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: superseded by 733",
+   "head": "1b7afd11d9b5c72fbecff8d42699d90f7fb425c2"
+  },
+  "733": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7fa5d1d2404364b122c45b95f3d8c4b988e0767c"
+  },
+  "742": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "672a8245279ec81ed9551803e4b5946e1c2ef16f"
+  },
+  "744": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "aebe6ade9cbbb69e8f864c3bd13f53c67580c5ab"
+  },
+  "748": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "04783db658c045db268539ccc823ad927b321fd6"
+  },
+  "749": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "fc954d456d96200807ea3d2b63c802a29ca0a605"
+  },
+  "753": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "de2622fb518e375686351a77d7f9e3f1c8c02013"
+  },
+  "754": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "60ebc49751dc91e55174e6c42ec19c48de05a8a5"
+  },
+  "756": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "f15e0e0396b5011df2f56c7a1850cd67a1b5f403"
+  },
+  "757": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "8279a3668f06ae03420cbd43bd87c00e56808389"
+  },
+  "760": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "7a50086b9053208efdc731ecd05349e1e6eba950"
+  },
+  "776": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "69e96ae95ef55dc98107a275720fb96c9d724a94"
+  },
+  "780": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "7519f3d65618431143659a7ed0dd6b5910643098"
+  },
+  "781": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ff8b781953d8024e62dc580ec754922c406a8def"
+  },
+  "782": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "4cb11a4822c7d52fad5b558006af227ee2326482"
+  },
+  "783": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ec5d2e5841060d555c17bbcdc8dd9e5838e014e1"
+  },
+  "784": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "bfadaf18dbaff937f2656bd916f6568a74f609b4"
+  },
+  "785": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9944f4d754c23a0f7d8c60c6613c2b19a2658005"
+  },
+  "786": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "fcd651a144cf53f0b837fc1ca5404123fee00046"
+  },
+  "787": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "87c2990fbe3c645dd49f6fcf65e13eed31ae9e9a"
+  },
+  "789": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "9086360795511b4928889f9ae4b73637baf361ec"
+  },
+  "790": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "ccea812723431f67dff9717074cbb01e68b0fda9"
+  },
+  "791": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "70b8e66898142bfb5a17f547331e050f1456602d"
+  },
+  "794": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "2d3e55fae48ef84f1a19335b359742fc3c1fdd9c"
+  },
+  "795": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "8122570008dbb1f7e45c30dcd467baebd3920408"
+  },
+  "796": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "315465a8d0407daff3db2b7298eabd93eb71002f"
+  },
+  "798": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "80cdf6dd447903569b01e1a2fa2aa5ed718c79d5"
+  },
+  "799": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "67fe0e937b8d05f28e781967ed991f8f63d38af3"
+  },
+  "801": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d5a1d59b437bc1acf71976cefd60081ad64cfa4d"
+  },
+  "802": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "b7099d42a97d34a7daa39d584882381b2fada533"
+  },
+  "803": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "97bc4953e32f08b7b684ee288a3def888920b561"
+  },
+  "804": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "f3d8658872bcca97fde4bedf1d09913a13a2d0e5"
+  },
+  "805": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "9cdfec570011b30459fecef3c4dd678e7a4565a3"
+  },
+  "806": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "a858a1753a19c8f35ee93e71951a75acc266fee2"
+  },
+  "807": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "51c4697d341a7f5784a8f587343a501d83a24a85"
+  },
+  "808": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "77bba47f5decd0fa798bebb6fd1e611f14d694c3"
+  },
+  "809": {
+   "status": "skipped",
+   "reason": "triage 2026-11-24: no .ksy changes (build/infra)",
+   "head": "8962d35667e58dbef5e5b71364294aa035237636"
+  },
+  "810": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "d0d34c0597265bf525941947e14d87825a0f0ec0"
+  },
+  "812": {
+   "status": "ported",
+   "fork_pr": 2,
+   "head": "01771088803382712ccc1a05df31efad7e378f15"
+  }
+ },
+ "issues": {
+  "137": {
+   "status": "covered",
+   "note": "triage: covered by PR 436 (also 159)"
+  },
+  "138": {
+   "status": "covered",
+   "note": "triage: covered by PR 545"
+  },
+  "139": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/iso8211.ksy"
+  },
+  "140": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/seven_zip.ksy"
+  },
+  "147": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "media/mpeg_ts.ksy"
+  },
+  "151": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "network/awdl_action_frame.ksy"
+  },
+  "152": {
+   "status": "covered",
+   "note": "triage: covered by PR 162"
+  },
+  "153": {
+   "status": "covered",
+   "note": "triage: covered by PR 343"
+  },
+  "154": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/qcow2.ksy"
+  },
+  "156": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "media/openal_hrir.ksy"
+  },
+  "158": {
+   "status": "covered",
+   "note": "triage: covered by PR 723"
+  },
+  "165": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/alcohol_mds.ksy"
+  },
+  "166": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "scientific/cern_root.ksy"
+  },
+  "167": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "serialization/smile.ksy"
+  },
+  "168": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "common/rfc4122_uuid.ksy"
+  },
+  "169": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/tcl_cookfs.ksy"
+  },
+  "170": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/metakit.ksy"
+  },
+  "172": {
+   "status": "covered",
+   "note": "triage: covered by PR 184"
+  },
+  "174": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "executable/labview_vi.ksy"
+  },
+  "175": {
+   "status": "covered",
+   "note": "triage: covered by PR 213"
+  },
+  "178": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/zx_spectrum_tzx.ksy"
+  },
+  "187": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/zstd.ksy"
+  },
+  "189": {
+   "status": "covered",
+   "note": "triage: covered by PR 342"
+  },
+  "191": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "game/andors_trail_savegame.ksy"
+  },
+  "193": {
+   "status": "covered",
+   "note": "triage: covered by PR 521"
+  },
+  "195": {
+   "status": "covered",
+   "note": "triage: covered by PR 440"
+  },
+  "198": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/bsdiff.ksy"
+  },
+  "199": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/vcdiff.ksy"
+  },
+  "200": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "windows/windows_prefetch.ksy"
+  },
+  "204": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "network/utp_packet.ksy"
+  },
+  "205": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/ida_idb.ksy"
+  },
+  "206": {
+   "status": "covered",
+   "note": "triage: covered by PR 339"
+  },
+  "207": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/outlook_pst.ksy"
+  },
+  "208": {
+   "status": "covered",
+   "note": "triage: covered by PR 478"
+  },
+  "209": {
+   "status": "covered",
+   "note": "triage: done (in master: 3d/gltf_binary)"
+  },
+  "218": {
+   "status": "covered",
+   "note": "triage: covered by PR 312"
+  },
+  "219": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "3d/dxut_sdkmesh.ksy"
+  },
+  "221": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/erofs.ksy"
+  },
+  "223": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/lmdb.ksy"
+  },
+  "225": {
+   "status": "covered",
+   "note": "triage: covered by PR 314"
+  },
+  "227": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "apps/qt_main_window_state.ksy"
+  },
+  "231": {
+   "status": "covered",
+   "fork_pr": 10,
+   "note": "maintainers MIT coreldraw_cdr via community specs"
+  },
+  "232": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "font/pc_screen_font.ksy"
+  },
+  "236": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "game/rpgmaker_lcf.ksy"
+  },
+  "238": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/littlefs.ksy"
+  },
+  "239": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "image/astc.ksy"
+  },
+  "240": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "serialization/ethereum_rlp.ksy"
+  },
+  "242": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "scientific/fits.ksy"
+  },
+  "249": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/fmap.ksy"
+  },
+  "250": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/coreboot_tables.ksy"
+  },
+  "251": {
+   "status": "fixed",
+   "fork_pr": 8
+  },
+  "255": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/xilinx_7series_bitstream.ksy"
+  },
+  "270": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "executable/moarvm_bytecode.ksy"
+  },
+  "271": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "network/ajp13.ksy"
+  },
+  "295": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`filesystem/lvm2.ksy`: fixed (doc only)"
+  },
+  "323": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/git_pack.ksy"
+  },
+  "325": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "scientific/gatan_dm.ksy"
+  },
+  "328": {
+   "status": "covered",
+   "note": "triage: covered by PR 500"
+  },
+  "329": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/installshield_cab.ksy"
+  },
+  "333": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "security/keepass_kdbx"
+  },
+  "334": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "security/keepass_kdb.ksy"
+  },
+  "336": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "image/animated_cursor_windows.ksy"
+  },
+  "337": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "network/dbus_message.ksy"
+  },
+  "348": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`image/wmf.ksy`: already-fixed"
+  },
+  "350": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "354": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/apkmirror_apkm.ksy"
+  },
+  "361": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "system/magic_binary_database.ksy"
+  },
+  "363": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "windows/microsoft_itsf.ksy"
+  },
+  "364": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/microsoft_cab.ksy"
+  },
+  "366": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "windows/com_type_library_msft.ksy"
+  },
+  "368": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "ml/catboost_model.ksy"
+  },
+  "369": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/blizzard_mpq.ksy"
+  },
+  "370": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/intel_microcode.ksy"
+  },
+  "371": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/amd_microcode.ksy"
+  },
+  "372": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/via_nano_microcode.ksy"
+  },
+  "373": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/amd_atombios.ksy"
+  },
+  "374": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "firmware/intel_me_fpt.ksy"
+  },
+  "375": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/unqlite_db.ksy"
+  },
+  "377": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/gps_holux_wpo.ksy"
+  },
+  "378": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/gps_alan_wpr.ksy"
+  },
+  "379": {
+   "status": "covered",
+   "note": "triage: covered by PR 388"
+  },
+  "380": {
+   "status": "covered",
+   "note": "triage: covered by PR 392"
+  },
+  "383": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/easygps_loc.ksy"
+  },
+  "384": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/geogrid_viewer_overlay.ksy"
+  },
+  "385": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/gps_geogrid_viewer_tracklog.ksy"
+  },
+  "386": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/delorme_an1.ksy"
+  },
+  "387": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/gps_delorme_saroute.ksy"
+  },
+  "395": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/udf.ksy"
+  },
+  "396": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/zlib_stream.ksy"
+  },
+  "398": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "filesystem/exfat.ksy"
+  },
+  "407": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/lucene_cfe.ksy"
+  },
+  "412": {
+   "status": "skipped",
+   "fork_pr": 3,
+   "note": "`game/renderware_binary_stream.ksy`: skipped"
+  },
+  "414": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/gentoo_xpak.ksy"
+  },
+  "430": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`windows/windows_lnk_file.ksy`: fixed"
+  },
+  "437": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`font/pcf_font.ksy`: fixed"
+  },
+  "444": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "449": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`archive/android_dto.ksy`: fixed (doc only)"
+  },
+  "450": {
+   "status": "covered",
+   "note": "triage: covered by PR 287"
+  },
+  "451": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "system/android_tzdata.ksy"
+  },
+  "452": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "geospatial/mapsforge_map.ksy"
+  },
+  "454": {
+   "status": "fixed",
+   "fork_pr": 8
+  },
+  "457": {
+   "status": "skipped",
+   "fork_pr": 3,
+   "note": "`filesystem/android_super.ksy`: skipped"
+  },
+  "464": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "496": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "497": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "501": {
+   "status": "fixed",
+   "fork_pr": 8
+  },
+  "502": {
+   "status": "fixed",
+   "fork_pr": 8
+  },
+  "513": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`executable/java_class.ksy`: fixed"
+  },
+  "519": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`security/openpgp_message.ksy`: fixed"
+  },
+  "523": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "media/zeno.ksy"
+  },
+  "525": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "3d/u3d.ksy"
+  },
+  "528": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "scientific/hdf5.ksy"
+  },
+  "529": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "scientific/netcdf_classic.ksy"
+  },
+  "530": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "network/dnsfire.ksy"
+  },
+  "534": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`font/pcf_font.ksy`: fixed"
+  },
+  "562": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`common/dos_datetime.ksy`: fixed"
+  },
+  "564": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/mafsa_go.ksy"
+  },
+  "567": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "serialization/libpsl_dafsa.ksy"
+  },
+  "568": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "database/dawgdic.ksy"
+  },
+  "574": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "image/jbig2.ksy"
+  },
+  "595": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "604": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "executable/compact_c_type_format.ksy"
+  },
+  "605": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "common/sqlite4_varint.ksy"
+  },
+  "607": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`media/tracker_modules/s3m.ksy`: fixed"
+  },
+  "608": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "613": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "apps/mozilla_startup_cache.ksy"
+  },
+  "615": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`network/websocket.ksy`: fixed"
+  },
+  "620": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "log/vector_blf.ksy"
+  },
+  "639": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`image/jpeg.ksy`: fixed (doc only)"
+  },
+  "662": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`filesystem/ext2.ksy`: fixed"
+  },
+  "670": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`executable/mach_o.ksy`: already-fixed"
+  },
+  "672": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`archive/rpm.ksy`: fixed"
+  },
+  "679": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`filesystem/iso9660.ksy`: fixed"
+  },
+  "680": {
+   "status": "fixed",
+   "fork_pr": 8
+  },
+  "686": {
+   "status": "skipped",
+   "fork_pr": 3,
+   "note": "`executable/dex.ksy`: skipped"
+  },
+  "688": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "690": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`network/ethernet_frame.ksy`: already-fixed"
+  },
+  "691": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "693": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`security/openpgp_message.ksy`: fixed"
+  },
+  "694": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "media/mpeg2_transport_stream.ksy"
+  },
+  "699": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "705": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`archive/gzip.ksy`: fixed (doc only)"
+  },
+  "708": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`media/standard_midi_file.ksy`: already-fixed"
+  },
+  "714": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`media/blender_blend.ksy`: already-fixed"
+  },
+  "715": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "717": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "game/mario_builder_64_level.ksy"
+  },
+  "719": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "archive/xz.ksy"
+  },
+  "725": {
+   "status": "skipped",
+   "fork_pr": 3,
+   "note": "`executable/dex.ksy`: skipped"
+  },
+  "728": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`image/nitf.ksy`: already-fixed"
+  },
+  "731": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`image/bmp.ksy`: fixed"
+  },
+  "734": {
+   "status": "covered",
+   "note": "triage: covered by PR 784"
+  },
+  "764": {
+   "status": "not-actionable",
+   "note": "triage: question/other"
+  },
+  "768": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`archive/zip.ksy`: fixed"
+  },
+  "769": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`archive/zip.ksy`: fixed"
+  },
+  "771": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "media/rive.ksy"
+  },
+  "773": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`archive/rar.ksy`: already-fixed"
+  },
+  "775": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "image/iptc_iim.ksy"
+  },
+  "778": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`media/standard_midi_file.ksy`: already-fixed"
+  },
+  "792": {
+   "status": "covered",
+   "note": "triage: covered by PR 183 (prefer minimal rewrite)"
+  },
+  "793": {
+   "status": "covered",
+   "note": "triage: covered by PR 636"
+  },
+  "797": {
+   "status": "fixed",
+   "fork_pr": 3,
+   "note": "`image/icc_4.ksy`: fixed"
+  },
+  "800": {
+   "status": "covered",
+   "note": "triage: covered by PR 812"
+  },
+  "811": {
+   "status": "implemented",
+   "fork_pr": 9,
+   "note": "log/windows_evtx.ksy"
+  }
+ }
+}
