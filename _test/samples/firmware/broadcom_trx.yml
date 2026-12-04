@@ -4,3 +4,19 @@ samples:
     expect:
       pre_header.length: 4096
       version: 1
+  # Upstream issue 494: the OpenWrt 19.07.7 ASUS RT-AC53U image from the report.
+  # Expects from a hand read of the 28-byte header (od -t x4): length 0x3b1000,
+  # flag_version 0x00010000 (flags 0 in the low half, version 1 in the high half),
+  # offsets 0x1c, 0x944, 0x175000 (v1 has three partitions, not four).
+  - url: https://downloads.openwrt.org/releases/19.07.7/targets/brcm47xx/mips74k/openwrt-19.07.7-brcm47xx-mips74k-asus-rt-ac53u-squashfs.trx
+    sha256: 4ddd2c02e31297179b018b7add691239e55471ffbd89c2155cdd58d9c59a248d
+    name: openwrt-19.07.7-asus-rt-ac53u.trx
+    eof: false
+    expect:
+      pre_header.length: 0x3b1000
+      version: 1
+      len(partitions): 3
+      partitions[0].ofs_body: 0x1c
+      partitions[1].ofs_body: 0x944
+      partitions[2].ofs_body: 0x175000
+      partitions[2].len_body: 0x23c000
