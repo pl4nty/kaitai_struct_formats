@@ -23,3 +23,15 @@ samples:
       header.header.len_ramdisk: 2265995
       header.header.header_size: 1584
       header.header.len_signature: 0
+  # Upstream issue 458 (header v3): Pixel 5 (redfin) Android 11 boot.img. Expects from a hand read
+  # of the first 48 bytes (od -t x4): kernel_size 0xb06eb1, ramdisk_size 0xd77220,
+  # header_size 0x62c (1580, the v3 size per bootimg.h), header_version 3.
+  - url: https://raw.githubusercontent.com/cfig/android_image_res/24b0660fb6859fe738599b1e0a1faf1aa9381613/11.0.0_redfin.rd1a.200810.021.a1/boot.img.xz
+    sha256: d000f37d442d493e8e615e3642de0ef7ec2caddb7d5fa696b581f2271d22978a
+    name: redfin-rd1a-boot.img
+    extract: { format: xz }
+    expect:
+      header_version: 3
+      header.header.len_kernel: 11562673
+      header.header.len_ramdisk: 14119456
+      header.header.header_size: 1580
