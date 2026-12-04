@@ -77,7 +77,7 @@ instances:
     size: pre_header.length - sizeof<pre_header>
   crc32:
     value: (~pre_header.jamcrc32 & 0xffff_ffff)
-    doc: ISO 3309 HDLC CRC of `crc_material`. For python you can use `zlib.crc32`.
+    doc: ISO 3309 HDLC CRC of `crc32_input`. For python you can use `zlib.crc32`.
 
 types:
   pre_header:
@@ -93,7 +93,7 @@ types:
         type: u4
         doc: |
           JAMCRC - bitwise not of CRC. In Python you can get it as
-          `~zlib.crc32(p.header.crc_material) & 0xffff_ffff`
+          `~zlib.crc32(p.crc32_input) & 0xffff_ffff`
   partition:
     params:
       - id: idx
@@ -108,7 +108,7 @@ types:
         value: (idx == _parent.max_partition_idx) or (not _parent.partitions[idx + 1].is_present)
         if: is_present
       len_body:
-        value: "is_last ? (_root._io.size - ofs_body) : (_parent.partitions[idx + 1].ofs_body - ofs_body)"
+        value: "is_last ? (_parent.pre_header.length - ofs_body) : (_parent.partitions[idx + 1].ofs_body - ofs_body)"
         if: is_present
       body:
         io: _root._io
