@@ -113,7 +113,6 @@ instances:
   len_suffix_at_end:
     pos: _io.size - 5
     type: u1
-    if: not is_dfuse
     valid:
       # dfu-util v0.11 rejects
       # [lengths below 16](https://sourceforge.net/p/dfu-util/dfu-util/ci/5134687894520780a999c473b7e63565cadf4aac/tree/src/dfu_file.c#l317)
@@ -121,6 +120,7 @@ instances:
       # [lengths beyond the file size](https://sourceforge.net/p/dfu-util/dfu-util/ci/5134687894520780a999c473b7e63565cadf4aac/tree/src/dfu_file.c#l322).
       min: 16
       max: _io.size
+    if: not is_dfuse
     doc: |
       `<suffix>.len_suffix`, read from the end of a plain DFU file to find
       where the firmware ends.

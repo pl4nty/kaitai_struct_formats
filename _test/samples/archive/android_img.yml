@@ -8,21 +8,21 @@ samples:
     name: fugu-lrx21m-boot.img
     expect:
       header_version: 0
-      header.kernel.size: 4834288
-      header.kernel.addr: 0x10008000
-      header.ramdisk.size: 689983
-      header.second.size: 8192
-      header.page_size: 2048
+      body.kernel.size: 4834288
+      body.kernel.addr: 0x10008000
+      body.ramdisk.size: 689983
+      body.second.size: 8192
+      body.page_size: 2048
   - url: https://raw.githubusercontent.com/cfig/android_image_res2/b534ff8f20a167682526c248cdf1ddc25dfb3f99/issue_88/cf_13_init_boot.img.xz
     sha256: e7b7add484ec463d0fa2572597c3b18d10def71c119e89ad734adb4bd3288bcd
     name: cf_13_init_boot.img
     extract: { format: xz }
     expect:
       header_version: 4
-      header.header.len_kernel: 0
-      header.header.len_ramdisk: 2265995
-      header.header.header_size: 1584
-      header.header.len_signature: 0
+      body.header.len_kernel: 0
+      body.header.len_ramdisk: 2265995
+      body.header.len_header: 1584
+      body.header.len_signature: 0
   # Upstream issue 458 (header v3): Pixel 5 (redfin) Android 11 boot.img. Expects from a hand read
   # of the first 48 bytes (od -t x4): kernel_size 0xb06eb1, ramdisk_size 0xd77220,
   # header_size 0x62c (1580, the v3 size per bootimg.h), header_version 3.
@@ -32,6 +32,6 @@ samples:
     extract: { format: xz }
     expect:
       header_version: 3
-      header.header.len_kernel: 11562673
-      header.header.len_ramdisk: 14119456
-      header.header.header_size: 1580
+      body.header.len_kernel: 11562673
+      body.header.len_ramdisk: 14119456
+      body.header.len_header: 1580
