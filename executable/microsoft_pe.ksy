@@ -69,6 +69,15 @@ types:
         size: optional_hdr.data_dirs.resource_table.size
         type: resource_directory_table(0, optional_hdr.data_dirs.resource_table.pointer_to_raw_data, optional_hdr.data_dirs.resource_table.virtual_address)
         if: optional_hdr.data_dirs.resource_table.size > 0
+        doc: |
+          Resource tree of the image (usually the `.rsrc` section). The tree
+          has three levels of `resource_directory_table`: resource type,
+          resource ID or name, and language. The leaves are
+          `resource_data_entry`s, whose `body` is the raw resource data.
+
+          The `.rsrc` section isn't in the `.res` format that
+          `windows_resource_file` parses, so use this instance rather than
+          feeding the section body to `windows_resource_file`.
       dotnet_header:
         pos: optional_hdr.data_dirs.clr_runtime_header.pointer_to_raw_data
         size: optional_hdr.data_dirs.clr_runtime_header.size
@@ -917,17 +926,24 @@ types:
       - id: depth
         type: u4
     seq:
-      - id: resource_type
-        type: u4
-        enum: enum_resource_type
-        if: depth == 0
       - id: ofs_name
+        -orig-id:
+          - NameOffset
+          - Id
         type: b31
-        if: depth != 0
+        doc: |
+          If `is_name` is set, the offset of the name (a
+          `resource_directory_string`) from the start of the resource section.
+          Otherwise the integer ID: the resource type at depth 0 (see
+          `resource_type`), the resource ID at depth 1 and the language ID at
+          depth 2.
       - id: is_name
+        -orig-id: NameIsString
         type: b1
-        if: depth != 0
-        doc: Whether ofs_name is an id or points to a directory-string
+        doc: |
+          Whether the entry is identified by a name (see `name`) rather than
+          an integer ID. Named entries can occur at any depth, including
+          depth 0 for resource types with a string name, such as `TYPELIB`.
       - id: ofs_data_entry
         type: b31
       - id: is_subdirectory
@@ -936,6 +952,11 @@ types:
           Whether ofs_data_entry points to a child (directory entry) or a
           leaf (data entry).
     instances:
+      resource_type:
+        value: ofs_name
+        enum: enum_resource_type
+        if: depth == 0 and not is_name
+        doc: Predefined resource type, for an entry at depth 0 with an integer ID.
       subdirectory:
         io: _root._io
         pos: ofs_data_entry + _parent.section_file_offset

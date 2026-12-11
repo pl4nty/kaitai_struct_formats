@@ -18,3 +18,17 @@ samples:
     expect:
       pe.coff_hdr.number_of_sections: 8
       pe.optional_hdr.windows.subsystem: 3
+  # Upstream issue 350: resource tree (.rsrc) of PuTTY 0.81 (32-bit). Six resource types with
+  # integer IDs (icon, dialog, group icon, version, manifest, and the custom type 2000); the
+  # VS_VERSIONINFO leaf (language 1033) is 824 bytes. Cross-checked with
+  # `objdump -p` (resource directory) and a hand read of the leaf data entry.
+  - url: https://the.earth.li/~sgtatham/putty/0.81/w32/putty.exe
+    sha256: 4a38db0744930e1f5bfc0a82f63c907f7dc94270b930a3950e6a0abbc903c47f
+    expect:
+      pe.resources_table.num_named_entries: 0
+      pe.resources_table.num_id_entries: 6
+      pe.resources_table.id_entries[0].resource_type: icon
+      pe.resources_table.id_entries[3].resource_type: version
+      pe.resources_table.id_entries[3].subdirectory.id_entries[0].subdirectory.id_entries[0].ofs_name: 1033
+      pe.resources_table.id_entries[3].subdirectory.id_entries[0].subdirectory.id_entries[0].data_entry.len_resource_data_entry: 824
+      pe.resources_table.id_entries[5].ofs_name: 2000
