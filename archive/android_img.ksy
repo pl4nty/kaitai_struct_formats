@@ -2,9 +2,14 @@ meta:
   id: android_img
   title: Android Boot Image
   file-extension: img
+  xref:
+    wikidata:
+      # Two items for the same format
+      - Q27979336
+      - Q105857958
   tags:
-    - android
     - archive
+    - android
   license: CC0-1.0
   ks-version: '0.9'
   endian: le
@@ -61,16 +66,42 @@ instances:
 types:
   body_v0_v1_v2:
     seq:
-      - id: kernel
-        type: load
-      - id: ramdisk
-        type: load
-      - id: second
-        type: load
-      - id: tags_load
+      - id: len_kernel
+        -orig-id: kernel_size
+        type: u4
+      - id: kernel_addr
+        type: u4
+      - id: len_ramdisk
+        -orig-id: ramdisk_size
+        type: u4
+      - id: ramdisk_addr
+        type: u4
+      - id: len_second
+        -orig-id: second_size
+        type: u4
+      - id: second_addr
+        type: u4
+      - id: tags_addr
         type: u4
       - id: page_size
         type: u4
+        valid:
+          # Powers of two from 2048 to 131072. AOSP's `mkbootimg.py`
+          # (android-17.0.0_r2)
+          # [writes](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/mkbootimg.py#537)
+          # 2048 to 16384, and osm0sis's `mkbootimg` (2022.11.09)
+          # [writes](https://github.com/osm0sis/mkbootimg/blob/2375c167cbcb10d1ea2c357b7f0a90625462f9be/mkbootimg.c#L332-L336)
+          # up to 131072.
+          #
+          # AOSP's `unpack_bootimg.py` (android-17.0.0_r2)
+          # [reads](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/unpack_bootimg.py#201)
+          # `page_size` without a check, but this `valid` helps to reject false
+          # `ANDROID!` matches when carving.
+          any-of: [2048, 4096, 8192, 16384, 32768, 65536, 131072]
+        doc: |
+          The header and each part start at a multiple of the page size, as
+          the [comment in `bootimg.h`](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/include/bootimg/bootimg.h#69)
+          says ("all entities are page_size aligned in flash").
       - id: header_version
         -orig-id:
           - header_version
@@ -83,6 +114,15 @@ types:
           such a size.
       - id: os_version
         type: os_version
+        doc: |
+          OS version (`major`.`minor`.`patch`) and security patch level
+          (`year`-`month`), packed into 32 bits as the
+          [comment in `bootimg.h`](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/include/bootimg/bootimg.h#99)
+          describes.
+
+          All bits of `os_version` are zero if `mkbootimg.py` is given neither
+          an OS version nor a patch level (both
+          [default to 0](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/mkbootimg.py#528)).
       - id: name
         size: 16
         type: strz
@@ -91,8 +131,20 @@ types:
         size: 512
         type: strz
         encoding: ASCII
-      - id: sha
+      - id: id
         size: 32
+        doc: |
+          AOSP's `mkbootimg.py`
+          [stores a SHA-1 hash](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/mkbootimg.py#229)
+          of all parts and their sizes in this field. The hash is padded with
+          zeros to 32 bytes.
+
+          Other tools may store something else. The
+          [comment in `bootimg.h`](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/include/bootimg/bootimg.h#121)
+          lists "timestamp / checksum / sha1 / etc", and osm0sis's `mkbootimg`
+          can store a
+          [SHA-256 hash](https://github.com/osm0sis/mkbootimg/blob/2375c167cbcb10d1ea2c357b7f0a90625462f9be/mkbootimg.c#L150)
+          instead.
       - id: extra_cmdline
         size: 1024
         terminator: 0
@@ -108,23 +160,33 @@ types:
           have 1024 `FF` bytes in this field. The field was
           [added in 2013](https://android.googlesource.com/platform/system/core/+/d35ce3563b4d86702cec4c8f7031fb8a1c55cac2%5E%21/);
           before that, these bytes were part of the padding after the header.
-      - id: recovery_dtbo
-        type: size_offset
-        if: header_version == 1 or header_version == 2
-      - id: boot_header_size
+      - id: len_recovery_dtbo
+        -orig-id: recovery_dtbo_size
         type: u4
         if: header_version == 1 or header_version == 2
-      - id: dtb
-        type: load_long
+      - id: ofs_recovery_dtbo
+        -orig-id: recovery_dtbo_offset
+        type: u8
+        if: header_version == 1 or header_version == 2
+      - id: len_header
+        -orig-id: header_size
+        type: u4
+        if: header_version == 1 or header_version == 2
+      - id: len_dtb
+        -orig-id: dtb_size
+        type: u4
+        if: header_version == 2
+      - id: dtb_addr
+        type: u8
         if: header_version == 2
       - id: header_padding
         size: page_size - _io.pos
       - id: kernel_img
-        type: padded_part(kernel.size, page_size)
+        type: padded_part(len_kernel, page_size)
       - id: ramdisk_img
-        type: padded_part(ramdisk.size, page_size)
+        type: padded_part(len_ramdisk, page_size)
       - id: second_img
-        type: padded_part(second.size, page_size)
+        type: padded_part(len_second, page_size)
       - id: dt_img
         type: padded_part(header_version, page_size)
         if: header_version > 8
@@ -149,76 +211,46 @@ types:
           write this variant.
       - id: recovery_dtbo_offset_check
         size: 0
-        # Checks that `recovery_dtbo.offset` points here, right after
+        # Checks that `ofs_recovery_dtbo` points here, right after
         # `second_img`, where `recovery_dtbo_img` is read. (`dt_img` never
         # occurs together with a recovery dtbo.)
         valid:
-          # `mkbootimg.py` sets `recovery_dtbo.offset` to the end of the padded
+          # `mkbootimg.py` sets `ofs_recovery_dtbo` to the end of the padded
           # second stage:
           # https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/mkbootimg.py#96 (Git tag "android-17.0.0_r2")
-          expr: _io.pos == recovery_dtbo.offset
-        # Without a recovery dtbo, `mkbootimg.py` sets the offset to 0:
+          expr: _io.pos == ofs_recovery_dtbo
+        # Without a recovery dtbo, `mkbootimg.py` sets `ofs_recovery_dtbo` to 0:
         # https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/mkbootimg.py#251 (Git tag "android-17.0.0_r2")
-        if: (header_version == 1 or header_version == 2) and recovery_dtbo.size != 0
+        if: (header_version == 1 or header_version == 2) and len_recovery_dtbo != 0
       - id: recovery_dtbo_img
-        type: padded_part(recovery_dtbo.size, page_size)
+        type: padded_part(len_recovery_dtbo, page_size)
         if: header_version == 1 or header_version == 2
+        doc: |
+          Recovery DTBO or ACPIO image: a device tree or ACPI overlay image.
+          Recovery images of non-A/B devices need it, as the
+          [comment in `bootimg.h`](https://android.googlesource.com/platform/system/tools/mkbootimg/+/9347fe9841edf51f8386c55a9ef9b6af457c2b9f/include/bootimg/bootimg.h#157)
+          says. When such a device boots into recovery, the bootloader
+          [can load this overlay](https://source.android.com/docs/core/architecture/bootloader/recovery-images).
       - id: dtb_img
-        type: padded_part(dtb.size, page_size)
+        type: padded_part(len_dtb, page_size)
         if: header_version == 2
-    instances:
-      base:
-        value: kernel.addr - 0x00008000
-        doc: base loading address
-      kernel_offset:
-        value: kernel.addr - base
-        doc: kernel offset from base
-      ramdisk_offset:
-        value: 'ramdisk.addr > 0 ? ramdisk.addr - base : 0'
-        doc: ramdisk offset from base
-      second_offset:
-        value: 'second.addr > 0 ? second.addr - base : 0'
-        doc: 2nd bootloader offset from base
-      tags_offset:
-        value: tags_load - base
-        doc: tags offset from base
-      dtb_offset:
-        value: 'dtb.addr > 0 ? dtb.addr - base : 0'
-        if: header_version == 2
-        doc: dtb offset from base
-  load:
-    seq:
-      - id: size
-        type: u4
-      - id: addr
-        type: u4
-  load_long:
-    seq:
-      - id: size
-        type: u4
-      - id: addr
-        type: u8
-  size_offset:
-    seq:
-      - id: size
-        type: u4
-      - id: offset
-        type: u8
   os_version:
+    meta:
+      bit-endian: le
     seq:
-      - id: version
-        type: u4
+      - id: month
+        type: b4
+      - id: year_minus_2000
+        type: b7
+      - id: patch
+        type: b7
+      - id: minor
+        type: b7
+      - id: major
+        type: b7
     instances:
-      major:
-        value: (version >> 25) & 0x7f
-      minor:
-        value: (version >> 18) & 0x7f
-      patch:
-        value: (version >> 11) & 0x7f
       year:
-        value: ((version >> 4) & 0x7f) + 2000
-      month:
-        value: version & 0xf
+        value: 2000 + year_minus_2000
   padded_part:
     params:
       - id: len_data
@@ -285,7 +317,8 @@ types:
         doc: |
           OS version and security patch level, as in versions 0 to 2.
 
-          GKI boot images from Android 13 on set `os_version` to zero, as
+          GKI boot images from Android 13 on set all bits of `os_version` to
+          zero, as
           [documented](https://source.android.com/docs/core/architecture/kernel/gki-android13-5_10-release-builds#boot-image-os-version-spl)
           for GKI releases. Device builds store the OS version and the security
           patch level in AVB properties instead.
