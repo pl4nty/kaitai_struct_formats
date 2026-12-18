@@ -8,10 +8,10 @@ samples:
     name: fugu-lrx21m-boot.img
     expect:
       header_version: 0
-      body.kernel.size: 4834288
-      body.kernel.addr: 0x10008000
-      body.ramdisk.size: 689983
-      body.second.size: 8192
+      body.len_kernel: 4834288
+      body.kernel_addr: 0x10008000
+      body.len_ramdisk: 689983
+      body.len_second: 8192
       body.page_size: 2048
   - url: https://raw.githubusercontent.com/cfig/android_image_res2/b534ff8f20a167682526c248cdf1ddc25dfb3f99/issue_88/cf_13_init_boot.img.xz
     sha256: e7b7add484ec463d0fa2572597c3b18d10def71c119e89ad734adb4bd3288bcd
