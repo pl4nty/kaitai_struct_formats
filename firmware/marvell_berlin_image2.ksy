@@ -120,12 +120,13 @@ types:
       - id: image_hash
         size: 64
         type: padded_data(image_hash_size)
-        doc: SHA-256 hash of unencrypted data bytes
+        doc: Hash of unencrypted data bytes (SHA-256 or SHA-512, per `image_hash_size`)
       - id: signature
         size: 1024
         doc: |
           RSA signature over all prior bytes in header, including version and
-          magic, with PKCS#1 v1.5 padding (SHA-256 digest).
+          magic, with PKCS#1 v1.5 padding; the digest
+          size is given by `header_hash_size`.
       - id: data
         size: image_size
         doc: |
@@ -200,7 +201,8 @@ types:
         size: 1024
         doc: |
           RSA signature over all prior bytes in header, including version and
-          magic, with PKCS#1 v1.5 padding (SHA-256 digest).
+          magic, with PKCS#1 v1.5 padding; the digest
+          size is given by `hash_size`.
 
     instances:
       next:
