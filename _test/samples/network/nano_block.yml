@@ -1,0 +1,72 @@
+# One real mainnet block of each type. No pinned public file holds serialized blocks, so each fixture
+# is packed from the JSON a public node returns. Blocks are immutable and named by their hash: the
+# BLAKE2b-256 of the packed fields before the signature equals the block hash for all five.
+# Expects are the values in that JSON.
+samples:
+  - fixture: network/nano_block/open.bin
+    sha256: c8787782d914c333ccd7cf7cdc5d0bf1011a5a79bc9d39908938d9266367976b
+    recipe: >-
+      POST {"action":"blocks_info","json_block":"true","hashes":["991CF190094C00F0B68E2E5F75F6BEE95A2E0BD93CEAA4A6734DB9F19B728948"]} to
+      https://node.somenano.com/proxy (Nano node RPC, read 2026-12-26), then pack the "contents" object as
+      block type byte + source + representative + account + signature + work.
+      Account addresses are decoded to 32-byte public keys; work little endian.
+    eof: true
+    expect:
+      block_type: open
+      body.source: 'e89208dd038fbb269987689621d52292ae9c35941a7484756ecced92a65093ba'
+      body.signature: '9f0c933c8ade004d808ea1985fa746a7e95ba2a38f867640f53ec8f180bdfe9e2c1268dead7c2664f356e37aba362bc58e46dba03e523a7b5a19e4b6eb12bb02'
+      body.work: 7129290671600416401
+  - fixture: network/nano_block/send.bin
+    sha256: ff2ee71c457bada5ea267d9f723f79e0edff95d9e29b609492dfbfa27a885b24
+    recipe: >-
+      POST {"action":"blocks_info","json_block":"true","hashes":["A170D51B94E00371ACE76E35AC81DC9405D5D04D4CEBC399AEACE07AE05DD293"]} to
+      https://node.somenano.com/proxy (Nano node RPC, read 2026-12-26), then pack the "contents" object as
+      block type byte + previous + destination + balance (hex in the JSON) + signature + work.
+      Account addresses are decoded to 32-byte public keys; work little endian.
+    eof: true
+    expect:
+      block_type: send
+      body.previous: '991cf190094c00f0b68e2e5f75f6bee95a2e0bd93ceaa4a6734db9f19b728948'
+      body.balance: 'fd89d89d89d89d89d89d89d89d89d89d'
+      body.signature: '5b11b17db9c8fe0cc58cac6a6eecef9cb122da8a81c6d3db1b5ee3ab065aa8f8cb1d6765c8eb91b58530c5ff5987ad95e6d34bb57f44257e20795ee412e61600'
+      body.work: 4360272180471525013
+  - fixture: network/nano_block/receive.bin
+    sha256: fbe44b21e393745c1f10993089e62ef0ae0374e1544cf3fb95d03d60636595ae
+    recipe: >-
+      POST {"action":"blocks_info","json_block":"true","hashes":["DAC655DD68234E8A0938622F3C5DFCE64C1AFB4D97FAF431FD3F3865F57D3B1C"]} to
+      https://node.somenano.com/proxy (Nano node RPC, read 2026-12-26), then pack the "contents" object as
+      block type byte + previous + source + signature + work.
+      Account addresses are decoded to 32-byte public keys; work little endian.
+    eof: true
+    expect:
+      block_type: receive
+      body.previous: '4d0dbc10d672f39bcbe867a8f6ed41f8848d18d0bdda16375b98749b1a321f06'
+      body.source: '91af90afd7f13de1356737c0b8ad75894a7058e7ff7a475460fe331ad782214d'
+      body.work: 18313990206296368674
+  - fixture: network/nano_block/change.bin
+    sha256: ad1ea9f7b0242f136cef8296fba188229e3e92eeb9c6376639c11a08fad839e9
+    recipe: >-
+      POST {"action":"blocks_info","json_block":"true","hashes":["FD38FAADA20D0C3E460F50A10DD69BA97C50D1AA7544AA5E9BD368F19CAFCD52"]} to
+      https://node.somenano.com/proxy (Nano node RPC, read 2026-12-26), then pack the "contents" object as
+      block type byte + previous + representative + signature + work.
+      Account addresses are decoded to 32-byte public keys; work little endian.
+    eof: true
+    expect:
+      block_type: change
+      body.previous: '9b0474c2bffb6a0b4961b7dfc57d8143ff3897dd2e88ce14505b8d2464f4fbc6'
+      body.signature: '8c0b44a5d5d2cf7119bec0b0e993c971af2765a5c1e6ce3ed8a1a81746b095ec3fc7f3af66d27f57ea3564a5f4b1d7fb9ae70c87e30ad195693ae6cfcc04510a'
+      body.work: 13470091028931725617
+  - fixture: network/nano_block/state.bin
+    sha256: 1f37c08dea2039e16de91627e57ab45add8ee4228caf23c5b5246797dfe35dfd
+    recipe: >-
+      POST {"action":"blocks_info","json_block":"true","hashes":["9CD55C992C266A5CF5C73F2C3A85FE5AD5ED7C2226520F31A89B2E6D67E1CC79"]} to
+      https://node.somenano.com/proxy (Nano node RPC, read 2026-12-26), then pack the "contents" object as
+      block type byte + account + previous + representative + balance (decimal in the JSON) + link + signature + work.
+      Account addresses are decoded to 32-byte public keys; work big endian; the hash input also starts with a 32-byte big-endian 6.
+    eof: true
+    expect:
+      block_type: state
+      body.previous: '12e53207920c206bc568951c79ae31413ca28c81eb3ba9f54d2b16c241ee0c25'
+      body.balance: '0000000971ddabe6af94d15946c5aeb4'
+      body.link: '820c686bfb5608ba6af55b9f93c62cc0632e281390048066e0a33e394aa9f0dc'
+      body.work: 10575012146249942617
