@@ -8,10 +8,10 @@ doc: |
   A block of the Nano (XNO) cryptocurrency ledger, in the type-prefixed binary
   form written by `nano::serialize_block` in the reference node: one byte with
   the block type, followed by the fields of that block. The node uses this form
-  for blocks in its ledger database (where a sideband record follows the block),
-  in the unchecked table and in the blocks payload of `asc_pull_ack` bootstrap
-  messages. The live `publish` message carries the type in its message header
-  instead, so there the block body starts directly.
+  for blocks in its ledger database (where a sideband record follows the block)
+  and in the blocks payload of `asc_pull_ack` bootstrap messages (where a single
+  `not_a_block` type byte ends the list). The live `publish` message carries the
+  type in its message header instead, so there the block body starts directly.
 
   Nano keeps one chain of blocks per account (the "block lattice"). Current
   blocks are all `state` blocks; `send`, `receive`, `open` and `change` are
@@ -70,11 +70,14 @@ types:
         size: 32
         doc: |
           Destination public key for a send, hash of the send block being
-          received for a receive or open, the epoch signature for an epoch
-          block, all zeros for a representative change.
+          received for a receive or open, a fixed marker for an epoch block
+          (such as the ASCII text `epoch v1 block` padded with zeros), all
+          zeros for a representative change.
       - id: signature
         size: 64
-        doc: Ed25519 (BLAKE2b) signature of the block hash by the account owner.
+        doc: |
+          Ed25519 (BLAKE2b) signature of the block hash by the account owner, or
+          by the epoch signer for an epoch block.
       - id: work
         type: u8be
         doc: Proof-of-work nonce, big endian in state blocks.
