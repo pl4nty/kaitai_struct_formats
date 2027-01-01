@@ -12,3 +12,24 @@ samples:
       header.string_ids_size: 31
       header.type_ids_size: 11
       header.class_defs_size: 2
+  # Version 041 (container) header. No pinned public file was found, so this one is built with Google's D8.
+  # Expects are read from the header bytes by hand.
+  - fixture: executable/dex/container_041.dex
+    sha256: 0d76cf26453dff23ff04e1d5d3cf9ce1d7c5b55adde075930e8a5ee92e703195
+    recipe: >-
+      javac 21 -source 8 -target 8 on a Hello class (main prints "Hello, container!") and a World class
+      (int answer = 42; static greet returns "Hello " + name), then r8-9.6.3.jar from Google's Maven repository:
+      java -Dcom.android.tools.r8.dexContainerExperiment=1 -cp r8-9.6.3.jar com.android.tools.r8.D8
+      --release --min-api 36 *.class
+    expect:
+      header.version_str: '041'
+      header.file_size: 1256
+      header.header_size: 120
+      header.string_ids_off: 120
+      header.string_ids_size: 25
+      header.class_defs_size: 2
+      header.data_size: 0
+      header.data_off: 0
+      header.container_size: 1256
+      header.header_offset: 0
+      'data': null

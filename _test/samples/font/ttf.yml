@@ -21,3 +21,13 @@ samples:
       offset_table.num_tables: 13
       "[t.value.num_glyphs for t in directory_table if t.tag == 'maxp'][0]": 54
       "[t.value.units_per_em for t in directory_table if t.tag == 'head'][0]": 1000
+  # Upstream issue 688: the Roboto variable font from the report (google/fonts, pinned commit).
+  # Expects from fontTools 4.x (TTFont: 22 tables, maxp.numGlyphs, head.unitsPerEm).
+  - url: https://raw.githubusercontent.com/google/fonts/d27d4149a40a9db16637f493f039255f5cb52d1f/ofl/roboto/Roboto%5Bwdth,wght%5D.ttf
+    sha256: d328ce17c6276aadcb15067cb5e45682393ce51eb492a394138e5edb01116374
+    name: Roboto-wdth-wght.ttf
+    expect:
+      offset_table.num_tables: 22
+      directory_table[0].tag: GDEF
+      "[t.value.num_glyphs for t in directory_table if t.tag == 'maxp'][0]": 1321
+      "[t.value.units_per_em for t in directory_table if t.tag == 'head'][0]": 2048

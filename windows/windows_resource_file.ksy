@@ -14,6 +14,11 @@ doc: |
   be seen standalone (as .res file), or embedded inside PE executable
   (.exe, .dll) files.
 
+  This spec parses only the standalone .res format. When a linker embeds
+  resources in a PE file, it converts them to a different layout, a tree of
+  resource directories in the `.rsrc` section. Parse that tree with the
+  `resources_table` instance of `microsoft_pe`, not with this spec.
+
   Typical use cases include:
 
   * providing information about the application (such as title, copyrights, etc)

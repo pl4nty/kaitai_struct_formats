@@ -16,6 +16,9 @@ doc: |
   source code release (linked below). Field names for v4 structures were
   similarly taken from berlin_tools/sign_image_v4 in the BG4CDP bootloader.
 
+  Note that Marvell's signing tools fill padding bytes with random data, so it
+  can look as if there's unparsed data even when there's not.
+
 doc-ref: https://drive.google.com/file/d/1KblViXoRkhFfjfXV-DQEhY0GdODwHBVg/view?usp=drive_link
 
 seq:
@@ -29,7 +32,8 @@ seq:
       switch-on: magic_number
       cases:
         'image_type::code': image_code
-        'image_type::rsa': image_ext_rsa_key_v1
+        'image_type::usb_code': image_code
+        'image_type::rsa_key': image_ext_rsa_key_v1
         'image_type::rsa2k': image_ext_rsa_key_v4(2048)
         'image_type::rsa4k': image_ext_rsa_key_v4(4096)
         'image_type::rsa8k': image_ext_rsa_key_v4(8192)
@@ -61,6 +65,7 @@ types:
         type: u2
       - id: wrapped_user_key
         size: 16
+        doc: User Key, encrypted using AES-128 ECB by the Customer Key
       - id: constraints
         type: constraints
       - id: reserved2
@@ -69,12 +74,18 @@ types:
         type: u4
       - id: image_hash
         size: 32
-        doc: SHA-256 hash of all data bytes, not signed directly
+        doc: SHA-256 hash of unencrypted data bytes
       - id: signature
         size: 256
-        doc: Signature of all prior bytes in header
+        doc: |
+          RSA signature over all prior bytes in header, including version and
+          magic, with PKCS#1 v1.5 padding (SHA-256 digest).
       - id: data
         size: image_size
+        doc: |
+          Image data, possibly encrypted using AES-128 CBC by the User Key with
+          an all-zero IV. Not signed directly. image_size should be aligned up
+          to a full AES block for decryption and trimmed down again after.
 
   image_code_v4:
     seq:
@@ -92,6 +103,7 @@ types:
         type: u2
       - id: wrapped_user_key
         size: 16
+        doc: User Key, encrypted using AES-128 ECB by the Customer Key
       - id: constraints
         type: constraints
       - id: header_hash_size
@@ -108,12 +120,19 @@ types:
       - id: image_hash
         size: 64
         type: padded_data(image_hash_size)
-        doc: Hash of all data bytes, not signed directly
+        doc: Hash of unencrypted data bytes (SHA-256 or SHA-512, per `image_hash_size`)
       - id: signature
         size: 1024
-        doc: Signature of all prior bytes in header
+        doc: |
+          RSA signature over all prior bytes in header, including version and
+          magic, with PKCS#1 v1.5 padding; the digest
+          size is given by `header_hash_size`.
       - id: data
         size: image_size
+        doc: |
+          Image data, possibly encrypted using AES-128 CBC by the User Key with
+          an all-zero IV. Not signed directly. image_size should be aligned up
+          to a full AES block for decryption and trimmed down again after.
 
   image_ext_rsa_key_v1:
     seq:
@@ -137,7 +156,9 @@ types:
         size: 256
       - id: signature
         size: 256
-        doc: Signature of all prior bytes in header
+        doc: |
+          RSA signature over all prior bytes in header, including version and
+          magic, with PKCS#1 v1.5 padding (SHA-256 digest).
 
     instances:
       next:
@@ -178,7 +199,10 @@ types:
         size: 12
       - id: signature
         size: 1024
-        doc: Signature of all prior bytes in header
+        doc: |
+          RSA signature over all prior bytes in header, including version and
+          magic, with PKCS#1 v1.5 padding; the digest
+          size is given by `hash_size`.
 
     instances:
       next:
@@ -201,8 +225,12 @@ types:
         type: u2
       - id: wrapped_cust_key
         size: 16
+        doc: Customer Key, encrypted using AES-128 ECB by a hardware key
       - id: signature
         size: 16
+        doc: |
+          AES-CMAC signature over all prior bytes in header, including version
+          and magic, by the wrapping key.
 
     instances:
       next:
@@ -233,11 +261,15 @@ types:
 enums:
   image_type:
     0xc0de: code
-    0xa2e1: rsa   # v1
-    0x8f02: rsa2k # v4
-    0x2f04: rsa4k # v4
-    0xed08: rsa8k # v4
+    0xc3bb: usb_code
+    0xda7a: data     # unimplemented
+    0xa2e1: rsa_key  # v1
+    0x8f02: rsa2k    # v4
+    0x2f04: rsa4k    # v4
+    0xed08: rsa8k    # v4
+    0x0050: rsa_root # v4, unimplemented
     0xc237: cust_key
+    0xe76a: sstore   # unimplemented
 
   code_type:
     # From dump() in sign_image_v4

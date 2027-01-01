@@ -15,6 +15,9 @@ permissions: {}
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The job normally takes less than 5 minutes (as of December 2026), so if it
+    # takes twice as long, something is probably wrong.
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -26,7 +29,7 @@ jobs:
         with:
           ruby-version: '4.0'
           working-directory: _build  # Used to resolve `Gemfile.lock` and install Bundler accordingly
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.x'
       - name: Install deps
